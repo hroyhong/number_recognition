@@ -1,0 +1,26 @@
+File type = "ooTextFile"
+Object class = "TextGrid"
+
+xmin = 0 
+xmax = 1.0332879818594105 
+tiers? <exists> 
+size = 1 
+item []: 
+    item [1]:
+        class = "IntervalTier" 
+        name = "tier" 
+        xmin = 0 
+        xmax = 1.0332879818594105 
+        intervals: size = 3 
+        intervals [1]:
+            xmin = 0 
+            xmax = 0.23934630748299326 
+            text = "sil" 
+        intervals [2]:
+            xmin = 0.23934630748299326 
+            xmax = 0.9201306775510208 
+            text = "SEVEN" 
+        intervals [3]:
+            xmin = 0.9201306775510208 
+            xmax = 1.0332879818594105 
+            text = "sil" 

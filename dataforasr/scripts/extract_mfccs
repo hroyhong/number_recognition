@@ -1,0 +1,16 @@
+#!/bin/bash
+
+
+rm codetrain.scp
+
+for wav_file in train_comp/*.wav; do
+	mfc_file=${wav_file%.*}
+	mfc_file=$mfc_file.mfc
+	echo $mfc_file
+	printf "$wav_file $mfc_file\n" >> codetrain.scp
+done
+
+echo "codetrain.scp now exists"
+
+HCopy -A -D -T 1 -C wav_config -S codetrain.scp 
+	

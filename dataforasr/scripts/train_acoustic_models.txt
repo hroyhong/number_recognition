@@ -1,0 +1,43 @@
+#!/bin/bash
+rm train.scp
+for mfc_file in train_comp/*.mfc; do
+    printf "$mfc_file\n" >> train.scp
+done
+echo "train.scp now exists."
+
+mkdir models/hmm1
+
+HInit -A -D -T 1 -S train.scp -M models/hmm1 -H models/hmm0/0_hmmdef -l ZERO -L train_comp ZERO
+HInit -A -D -T 1 -S train.scp -M models/hmm1 -H models/hmm0/1_hmmdef -l ONE -L train_comp ONE
+HInit -A -D -T 1 -S train.scp -M models/hmm1 -H models/hmm0/2_hmmdef -l TWO -L train_comp TWO
+HInit -A -D -T 1 -S train.scp -M models/hmm1 -H models/hmm0/3_hmmdef -l THREE -L train_comp THREE
+HInit -A -D -T 1 -S train.scp -M models/hmm1 -H models/hmm0/4_hmmdef -l FOUR -L train_comp FOUR
+HInit -A -D -T 1 -S train.scp -M models/hmm1 -H models/hmm0/5_hmmdef -l FIVE -L train_comp FIVE
+HInit -A -D -T 1 -S train.scp -M models/hmm1 -H models/hmm0/6_hmmdef -l SIX -L train_comp SIX
+HInit -A -D -T 1 -S train.scp -M models/hmm1 -H models/hmm0/7_hmmdef -l SEVEN -L train_comp SEVEN
+HInit -A -D -T 1 -S train.scp -M models/hmm1 -H models/hmm0/8_hmmdef -l EIGHT -L train_comp EIGHT
+HInit -A -D -T 1 -S train.scp -M models/hmm1 -H models/hmm0/9_hmmdef -l NINE -L train_comp NINE
+HInit -A -D -T 1 -S train.scp -M models/hmm1 -H models/hmm0/sil_hmmdef -l sil -L train_comp sil
+
+
+mkdir models/hmm2
+mkdir models/hmm3
+mkdir models/hmm4
+mkdir models/hmm5
+
+
+for n in 1 2 3 4; do
+    p=$((n+1))
+    HRest -A -D -T 1 -S train.scp -M models/hmm$p -H models/hmm$n/0_hmmdef -l ZERO -L train_comp ZERO
+    HRest -A -D -T 1 -S train.scp -M models/hmm$p -H models/hmm$n/1_hmmdef -l ONE -L train_comp ONE
+    HRest -A -D -T 1 -S train.scp -M models/hmm$p -H models/hmm$n/2_hmmdef -l TWO -L train_comp TWO
+    HRest -A -D -T 1 -S train.scp -M models/hmm$p -H models/hmm$n/3_hmmdef -l THREE -L train_comp THREE
+    HRest -A -D -T 1 -S train.scp -M models/hmm$p -H models/hmm$n/4_hmmdef -l FOUR -L train_comp FOUR
+    HRest -A -D -T 1 -S train.scp -M models/hmm$p -H models/hmm$n/5_hmmdef -l FIVE -L train_comp FIVE
+    HRest -A -D -T 1 -S train.scp -M models/hmm$p -H models/hmm$n/6_hmmdef -l SIX -L train_comp SIX
+    HRest -A -D -T 1 -S train.scp -M models/hmm$p -H models/hmm$n/7_hmmdef -l SEVEN -L train_comp SEVEN
+    HRest -A -D -T 1 -S train.scp -M models/hmm$p -H models/hmm$n/8_hmmdef -l EIGHT -L train_comp EIGHT
+    HRest -A -D -T 1 -S train.scp -M models/hmm$p -H models/hmm$n/9_hmmdef -l NINE -L train_comp NINE
+    HRest -A -D -T 1 -S train.scp -M models/hmm$p -H models/hmm$n/sil_hmmdef -l sil -L train_comp sil
+done
+

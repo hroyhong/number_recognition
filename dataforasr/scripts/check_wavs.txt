@@ -1,0 +1,11 @@
+#!/bin/bash
+
+#This script just makes sure the .wav file properties will be compatible our speech processing algorithms
+
+for wav_file in train_comp/*.wav; do
+	ffmpeg -y -i $wav_file -ar 16000 $wav_file
+done
+
+# going through each .wav files
+# perform:
+# ffmpeg: correct the format in to the right thing

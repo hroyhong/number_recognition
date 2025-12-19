@@ -1,0 +1,23 @@
+#!/bin/bash
+rm test.scp
+for mfc_file in test_comp/*.mfc; do
+    printf "$mfc_file\n" >> test.scp
+done
+
+HVite -A -D -T 1 \
+    -H models/hmm5/0_hmmdef \
+    -H models/hmm5/1_hmmdef \
+    -H models/hmm5/2_hmmdef \
+    -H models/hmm5/3_hmmdef \
+    -H models/hmm5/4_hmmdef \
+    -H models/hmm5/5_hmmdef \
+    -H models/hmm5/6_hmmdef \
+    -H models/hmm5/7_hmmdef \
+    -H models/hmm5/8_hmmdef \
+    -H models/hmm5/9_hmmdef \
+    -H models/hmm5/sil_hmmdef \
+    -i recognised.mlf \
+    -w net.slf \
+    -S test.scp \
+    dict \
+    model_names.txt

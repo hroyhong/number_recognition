@@ -1,0 +1,65 @@
+#!/bin/bash
+
+# This script takes the textgrids that you created to put them in a format 
+# that is suitable for building a speech recogniser. The pacakges and toolkits
+# that we use to build these systems. We store the formatted files as .lab files.
+
+# This script requires you to change directory (cd) to your yn_recogniser 
+# directory
+
+
+# clearing the decks...
+
+for lab_file in train_comp/*.lab; do
+	rm $lab_file
+done
+
+for textgrid in train_comp/*.TextGrid; do
+	filename=$(basename $textgrid)
+	sed 's/\r$//' $textgrid > tmp.TextGrid
+	rm $textgrid
+	cat tmp.TextGrid > train_comp/$filename
+	rm tmp.TextGrid
+done
+	
+
+
+for textgrid in train_comp/*.TextGrid; do
+	interval="off"
+	filename=$(basename $textgrid)
+	filename=${filename%.*}
+	echo $filename
+	while read line; do
+		line=($line)
+
+		if [[ ${line[0]} == "intervals" ]]; then
+			interval="on"		
+		fi
+		if [[ $interval == "on" ]]; then
+			if [[ ${line[0]} == "xmin" ]]; then
+				xmin=${line[2]}
+				xmin=$(echo "$xmin*10000000" | bc)
+				xmin="${xmin:0:15}"
+				echo $xmin
+				printf "$xmin " >> train_comp/$filename.lab
+			elif [[ ${line[0]} == "xmax" ]]; then
+				xmax=${line[2]}
+				xmax=$(echo "$xmax*10000000" | bc)
+				xmax="${xmax:0:15}"
+				printf "$xmax " >> train_comp/$filename.lab
+			elif [[ ${line[0]} == "text" ]]; then
+				lab=${line[2]}
+				lab=${lab%\"}
+				lab=${lab#\"}
+				if [[ $lab != "sil" ]]; then
+					lab=${lab^^}
+				fi
+				echo $lab
+				printf "$lab\n" >> train_comp/$filename.lab
+			fi
+		fi		
+	done <$textgrid
+done
+
+echo "Processed TextGrids."
+

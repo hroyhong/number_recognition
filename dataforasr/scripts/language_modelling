@@ -1,0 +1,7 @@
+#!/bin/bash
+
+# This script simply processes the task grammar in a way that quantifies the possible
+# sequences of units in a way that HTK understands. This is stored in net.slf, but there is
+#no need to understand its contents. We just need to make sure that it exists.
+
+HParse -A -D -T 1 task_grammar net.slf
